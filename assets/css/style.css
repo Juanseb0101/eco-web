@@ -1,0 +1,145 @@
+/* assets/css/style.css */
+
+:root {
+  /* Palette 1: Inicio, Herramientas, Comunidad */
+  --color-p1-light: #f2f7f5;
+  --color-p1-dark: #00473e;
+  --color-p1-accent: #faae2b;
+
+  /* Palette 2: Qué Hacer, Mi Barrio, El Proyecto */
+  --color-p2-dark: #00473e;
+  --color-p2-light: #f2f7f5;
+  /* Additional neutral colors for typography and borders */
+  --color-text-main: #333333;
+  --color-text-muted: #666666;
+  --color-white: #ffffff;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text-main);
+  background-color: var(--color-p1-light); /* Default background */
+  overflow-x: hidden;
+}
+
+/* Custom Utilities that extend Tailwind */
+.bg-p1-light { background-color: var(--color-p1-light); }
+.bg-p1-dark { background-color: var(--color-p1-dark); }
+.bg-p1-accent { background-color: var(--color-p1-accent); }
+.text-p1-light { color: var(--color-p1-light); }
+.text-p1-dark { color: var(--color-p1-dark); }
+.text-p1-accent { color: var(--color-p1-accent); }
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--color-p1-accent);
+  color: var(--color-p1-dark);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background-color: #e59d24; /* slightly darker accent */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-secondary {
+  background-color: var(--color-white);
+  color: var(--color-p1-dark);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--color-p1-dark);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-p1-light);
+  transform: translateY(-2px);
+}
+
+/* Hero Overlay */
+.hero-overlay {
+  background-color: rgba(0, 71, 62, 0.6); /* --color-p1-dark with opacity */
+}
+
+/* Header transition */
+#main-header-container {
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-scrolled {
+  background-color: var(--color-white);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Cards hover effect */
+.hover-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Mobile menu slide */
+#mobile-menu {
+  transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+#mobile-menu.open {
+  max-height: 400px;
+  opacity: 1;
+}
+
+/* --- Phase 2: Palette 2 & Modals --- */
+.bg-p2-dark { background-color: var(--color-p2-dark); }
+.bg-p2-light { background-color: var(--color-p2-light); }
+.text-p2-dark { color: var(--color-p2-dark); }
+.text-p2-light { color: var(--color-p2-light); }
+
+/* Filters */
+.filter-btn {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background-color: transparent;
+  color: var(--color-white);
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px; /* Pill shape */
+  transition: all 0.3s ease;
+}
+.filter-btn:hover, .filter-btn.active {
+  background-color: var(--color-p1-accent);
+  color: var(--color-p2-dark);
+  border-color: var(--color-p1-accent);
+}
+
+/* Modals */
+.modal-backdrop {
+  background-color: rgba(0, 71, 62, 0.7); /* dark green with opacity */
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 100;
+}
+.modal-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  transform: scale(0.95) translateY(10px);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.modal-backdrop.show .modal-content {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoÁlamos - Acción por el Clima desde Casa</title>
+    <meta name="description" content="EcoÁlamos es una plataforma para residentes de Álamos, Engativá, que fomenta prácticas sostenibles desde el hogar para mitigar el cambio climático.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="pt-20"> <!-- pt-20 to offset the fixed header -->
+
+    <!-- Reusable Header Injected Here -->
+    <header id="main-header"></header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="relative h-[80vh] min-h-[600px] flex items-center justify-center text-center">
+            <!-- Background Image with Overlay -->
+            <div class="absolute inset-0 z-0">
+                <img src="assets/images/hero.jpeg" alt="Comunidad de Álamos, Engativá" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 hero-overlay"></div>
+            </div>
+            
+            <!-- Hero Content -->
+            <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-p1-accent text-p1-dark font-semibold text-sm mb-6 tracking-wider uppercase">ODS 13: Acción por el Clima</span>
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6 drop-shadow-lg">
+                    Actúa hoy por un <br/> <span class="text-p1-accent">Álamos más verde</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-100 mb-10 max-w-2xl mx-auto font-light drop-shadow">
+                    Descubre cómo pequeñas acciones desde tu hogar en Engativá pueden generar un gran impacto contra el cambio climático. 
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="que-hacer.html" class="btn-primary text-lg">Comienza Aquí</a>
+                    <a href="herramientas.html" class="btn-secondary text-lg">Calcula tu Huella</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEMÁTICA / VALOR SECTION -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-bold text-p1-dark mb-4">¿Por qué EcoÁlamos?</h2>
+                    <p class="text-text-muted text-lg">Nuestro barrio se enfrenta a desafíos ambientales diarios. El manejo de residuos, el consumo energético y el cuidado del agua empiezan en casa.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-p1-light p-8 rounded-2xl text-center hover-card">
+                        <div class="w-16 h-16 mx-auto bg-p1-dark text-p1-accent rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-p1-dark mb-3">Gestión de Residuos</h3>
+                        <p class="text-text-muted">Aprende a separar adecuadamente y conoce los puntos de recolección de la UAESP cercanos a ti.</p>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="bg-p1-light p-8 rounded-2xl text-center hover-card">
+                        <div class="w-16 h-16 mx-auto bg-p1-dark text-p1-accent rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-p1-dark mb-3">Ahorro Energético</h3>
+                        <p class="text-text-muted">Reduce tu factura de servicios y tu huella de carbono con tips aplicables al estrato 2 y 3.</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-p1-light p-8 rounded-2xl text-center hover-card">
+                        <div class="w-16 h-16 mx-auto bg-p1-dark text-p1-accent rounded-full flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-p1-dark mb-3">Conciencia Local</h3>
+                        <p class="text-text-muted">Conoce el impacto en nuestros canales locales y el humedal Jaboque, y cómo podemos protegerlos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECOMENDACIONES DESTACADAS -->
+        <section class="py-20 bg-p1-light">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                    <div class="max-w-2xl">
+                        <h2 class="text-3xl font-bold text-p1-dark mb-4">Prácticas desde Casa</h2>
+                        <p class="text-text-muted text-lg">Acciones sencillas que puedes implementar hoy mismo en tu hogar.</p>
+                    </div>
+                    <a href="que-hacer.html" class="mt-6 md:mt-0 text-p1-dark font-semibold hover:text-p1-accent flex items-center gap-2 transition-colors">
+                        Ver todas las prácticas
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="que-hacer.html" class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gray-200 overflow-hidden relative">
+                            <!-- Placeholder visual -->
+                            <div class="absolute inset-0 bg-green-100 flex justify-center items-center">
+                                <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-bold text-p1-dark group-hover:text-p1-accent transition-colors">Reciclaje Correcto</h4>
+                            <p class="text-sm text-text-muted mt-2">Separa en la bolsa blanca, negra y verde.</p>
+                        </div>
+                    </a>
+
+                    <a href="que-hacer.html" class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gray-200 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-blue-100 flex justify-center items-center">
+                                <svg class="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-bold text-p1-dark group-hover:text-p1-accent transition-colors">Ahorro de Agua</h4>
+                            <p class="text-sm text-text-muted mt-2">Reutiliza el agua de la lavadora.</p>
+                        </div>
+                    </a>
+
+                    <a href="que-hacer.html" class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gray-200 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-yellow-100 flex justify-center items-center">
+                                <svg class="w-12 h-12 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-bold text-p1-dark group-hover:text-p1-accent transition-colors">Eficiencia Eléctrica</h4>
+                            <p class="text-sm text-text-muted mt-2">Uso responsable de neveras y bombillos.</p>
+                        </div>
+                    </a>
+
+                    <a href="que-hacer.html" class="group block bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="h-40 bg-gray-200 overflow-hidden relative">
+                            <div class="absolute inset-0 bg-orange-100 flex justify-center items-center">
+                                <svg class="w-12 h-12 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h4 class="font-bold text-p1-dark group-hover:text-p1-accent transition-colors">Huerta Urbana</h4>
+                            <p class="text-sm text-text-muted mt-2">Cultiva en espacios pequeños (balcones/ventanas).</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- HERRAMIENTAS Y CONTADOR -->
+        <section class="py-20 bg-p1-dark text-white relative overflow-hidden">
+            <!-- Decorative background elements -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-p1-accent opacity-10 rounded-full translate-x-1/3 translate-y-1/3"></div>
+
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row gap-12 items-center">
+                    
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6">Mide tu impacto y comprométete</h2>
+                        <p class="text-gray-300 text-lg mb-8">
+                            Utiliza nuestras herramientas interactivas para conocer cómo estás contribuyendo al cuidado del medio ambiente y únete a los vecinos de Álamos que ya tomaron acción.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="herramientas.html" class="bg-p1-accent text-p1-dark font-semibold px-6 py-3 rounded-lg hover:bg-white transition-colors text-center shadow-lg">Calculadora de Huella</a>
+                            <a href="herramientas.html" class="border border-p1-accent text-p1-accent font-semibold px-6 py-3 rounded-lg hover:bg-p1-accent hover:text-p1-dark transition-colors text-center">Tomar el Quiz</a>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 w-full">
+                        <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20 text-center shadow-2xl">
+                            <p class="text-p1-accent font-medium mb-2 uppercase tracking-wide">Comunidad Activa</p>
+                            <div class="text-6xl md:text-7xl font-extrabold text-white mb-4">
+                                <!-- Static number for now, could be dynamic later -->
+                                128
+                            </div>
+                            <h3 class="text-xl font-semibold mb-6">Compromisos Climáticos Firmados en Álamos</h3>
+                            <a href="herramientas.html" class="inline-flex items-center gap-2 text-white hover:text-p1-accent transition-colors font-medium">
+                                Suma tu compromiso
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Reusable Footer Injected Here -->
+    <footer id="main-footer"></footer>
+
+    <!-- Scripts -->
+    <!-- components.js MUST run after DOM loads or be placed at the end so elements exist -->
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

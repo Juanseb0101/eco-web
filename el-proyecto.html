@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Proyecto - EcoÁlamos</title>
+    <meta name="description" content="Conoce la misión, visión y los objetivos detrás de la iniciativa EcoÁlamos, enmarcada en el ODS 13.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="pt-20 bg-p2-dark text-white font-sans antialiased"> 
+
+    <!-- Reusable Header Injected Here -->
+    <header id="main-header"></header>
+
+    <main class="min-h-screen">
+        
+        <!-- Hero Interno -->
+        <section class="pt-16 pb-12 px-4 sm:px-6 lg:px-8 text-center border-b border-white/10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-p2-light mb-4 drop-shadow">Acerca del Proyecto</h1>
+            <p class="text-lg text-gray-300 max-w-3xl mx-auto">
+                EcoÁlamos nace como una respuesta comunitaria y tecnológica a los retos climáticos globales, aplicados al contexto específico del barrio Álamos en la Localidad de Engativá.
+            </p>
+        </section>
+
+        <section class="py-16 container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+                
+                <!-- Columna Izquierda: Visión y ODS -->
+                <div class="space-y-8">
+                    <div class="bg-p2-light text-p2-dark p-8 rounded-3xl shadow-lg border-l-8 border-p1-accent">
+                        <h2 class="text-2xl font-bold mb-4">Nuestra Visión</h2>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Crear una experiencia digital cercana, visualmente atractiva y útil que combine información localizada del barrio con herramientas interactivas, fomentando el cambio de hábitos ambientales en la comunidad mediante un diseño moderno y accesible.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed font-semibold">
+                            Buscamos que los residentes de los estratos 2 y 3 comprendan que la mitigación del cambio climático comienza desde casa, con pequeñas acciones.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-md p-8 rounded-3xl border border-white/20">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-16 h-16 bg-p1-accent rounded-lg flex justify-center items-center font-bold text-white text-xl">ODS 13</div>
+                            <h2 class="text-2xl font-bold">Acción por el Clima</h2>
+                        </div>
+                        <p class="text-gray-300 leading-relaxed">
+                            Esta plataforma está alineada con el <strong>Objetivo de Desarrollo Sostenible #13</strong> de la ONU. Reconocemos que el cambio climático afecta a todos los países y continentes, y que la educación y la movilización local son herramientas indispensables para combatirlo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Objetivos y Docs -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-p1-accent mb-6">Objetivos de EcoÁlamos</h2>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3 bg-black/20 p-4 rounded-xl">
+                                <svg class="w-6 h-6 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span class="text-gray-200">Informar y educar sobre la correcta separación de residuos y ubicación de puntos limpios (UAESP).</span>
+                            </li>
+                            <li class="flex items-start gap-3 bg-black/20 p-4 rounded-xl">
+                                <svg class="w-6 h-6 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span class="text-gray-200">Fomentar el ahorro de agua y energía eléctrica para reducir la huella de carbono y el costo de los servicios.</span>
+                            </li>
+                            <li class="flex items-start gap-3 bg-black/20 p-4 rounded-xl">
+                                <svg class="w-6 h-6 text-green-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span class="text-gray-200">Mapear los recursos ambientales del barrio, como parques y rondas del humedal Jaboque.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="text-2xl font-bold text-p1-accent mb-6">Documentación Técnica</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <a href="docs/MANTENIMIENTO.md" class="group bg-p2-light text-p2-dark p-6 rounded-2xl flex flex-col items-center text-center hover:bg-p1-accent hover:text-white transition-colors">
+                                <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <span class="font-bold">Manual de Mantenimiento</span>
+                            </a>
+                            <a href="docs/POLITICA-PRIVACIDAD.md" class="group bg-p2-light text-p2-dark p-6 rounded-2xl flex flex-col items-center text-center hover:bg-p1-accent hover:text-white transition-colors">
+                                <svg class="w-10 h-10 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                <span class="font-bold">Política de Privacidad</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Reusable Footer Injected Here -->
+    <footer id="main-footer"></footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

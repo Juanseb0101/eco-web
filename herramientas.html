@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas - EcoÁlamos</title>
+    <meta name="description" content="Calcula tu huella de carbono, pon a prueba tus conocimientos y comprométete con el medio ambiente en Álamos.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="pt-20 bg-p1-light text-p1-dark font-sans antialiased"> 
+
+    <!-- Reusable Header Injected Here -->
+    <header id="main-header"></header>
+
+    <main class="min-h-screen pb-20">
+        <!-- Hero Interno -->
+        <section class="pt-16 pb-12 px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-p1-dark mb-4">Herramientas Interactivas</h1>
+            <p class="text-lg text-text-muted max-w-2xl mx-auto">
+                Mide tu impacto, aprende jugando y únete a los vecinos de Álamos que ya están tomando acción por el clima.
+            </p>
+        </section>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                
+                <!-- Columna Izquierda: Calculadora y Compromiso -->
+                <div class="space-y-12">
+                    
+                    <!-- Calculadora de Huella de Carbono -->
+                    <section class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-p1-dark text-p1-accent rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold">Calculadora de Huella</h2>
+                        </div>
+                        <p class="text-text-muted mb-6 text-sm">Responde estas 3 preguntas basadas en tus hábitos en Bogotá para estimar tus emisiones mensuales de CO2.</p>
+                        
+                        <form id="calc-form" class="space-y-6">
+                            
+                            <!-- 1. Consumo de Energía Eléctrica -->
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-p1-dark mb-4 border-b pb-2">1. Consumo de Energía Eléctrica</h3>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Cuántas personas viven aproximadamente en tu hogar?</label>
+                                        <select id="calc-q1" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">1</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4</option>
+                                            <option value="5">5 o más</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Cuánto pagas aproximadamente en el recibo de energía eléctrica al mes?</label>
+                                        <select id="calc-q2" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">Menos de $50.000</option>
+                                            <option value="2">$50.000 - $90.000</option>
+                                            <option value="3">$90.000 - $140.000</option>
+                                            <option value="4">$140.000 - $200.000</option>
+                                            <option value="5">Más de $200.000</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Con qué frecuencia usas electrodomésticos de alto consumo (nevera, lavadora, secadora, aire acondicionado o calentador)?</label>
+                                        <select id="calc-q3" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">Casi nunca</option>
+                                            <option value="2">Solo lo necesario</option>
+                                            <option value="3">Varias veces por semana</option>
+                                            <option value="4">Todos los días</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Gas y Cocción -->
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-p1-dark mb-4 border-b pb-2">2. Gas y Cocción</h3>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Qué usas principalmente para cocinar?</label>
+                                        <select id="calc-q4" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="2">Gas natural (pipa)</option>
+                                            <option value="3">Gas propano (cilindro)</option>
+                                            <option value="1">Inducción / eléctrica</option>
+                                            <option value="4">Carbón o leña</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Cuántas veces cocinas al día en promedio?</label>
+                                        <select id="calc-q5" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">1 vez</option>
+                                            <option value="2">2 veces</option>
+                                            <option value="3">3 veces</option>
+                                            <option value="4">Más de 3 veces</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. Agua y Hábitos -->
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-p1-dark mb-4 border-b pb-2">3. Agua y Hábitos</h3>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Cuánto pagas aproximadamente en el recibo del agua al mes?</label>
+                                        <select id="calc-q6" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">Menos de $30.000</option>
+                                            <option value="2">$30.000 - $60.000</option>
+                                            <option value="3">$60.000 - $100.000</option>
+                                            <option value="4">Más de $100.000</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Qué tan seguido tomas duchas largas (más de 10 minutos)?</label>
+                                        <select id="calc-q7" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">Casi nunca</option>
+                                            <option value="2">1-2 veces por semana</option>
+                                            <option value="3">Casi todos los días</option>
+                                            <option value="4">Varias veces al día</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. Residuos y Reciclaje -->
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-p1-dark mb-4 border-b pb-2">4. Residuos y Reciclaje</h3>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Cómo manejas los residuos en tu casa?</label>
+                                        <select id="calc-q8" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="4">Lo tiro todo junto</option>
+                                            <option value="3">Separo reciclables a veces</option>
+                                            <option value="2">Separo reciclables siempre</option>
+                                            <option value="1">Separo y hago compostaje</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Cuántas bolsas de basura grandes sacas por semana aproximadamente?</label>
+                                        <select id="calc-q9" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">1 o menos</option>
+                                            <option value="2">2</option>
+                                            <option value="3">3</option>
+                                            <option value="4">4 o más</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 5. Movilidad y Transporte -->
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-p1-dark mb-4 border-b pb-2">5. Movilidad y Transporte</h3>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Cómo te movilizas normalmente para ir al trabajo, estudio o hacer mercado?</label>
+                                        <select id="calc-q10" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">Caminando o bicicleta</option>
+                                            <option value="2">SITP / TransMilenio</option>
+                                            <option value="3">Moto</option>
+                                            <option value="4">Carro propio o taxi</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Cuántos viajes en carro o moto haces por semana?</label>
+                                        <select id="calc-q11" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">Ninguno</option>
+                                            <option value="2">1-3</option>
+                                            <option value="3">4-7</option>
+                                            <option value="4">Más de 7</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 6. Alimentación y Consumo -->
+                            <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-p1-dark mb-4 border-b pb-2">6. Alimentación y Consumo</h3>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Con qué frecuencia consumes carne roja (res, cerdo) en tu hogar?</label>
+                                        <select id="calc-q12" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors" required>
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">Casi nunca</option>
+                                            <option value="2">1-2 veces por semana</option>
+                                            <option value="3">3-5 veces por semana</option>
+                                            <option value="4">Todos los días</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-semibold mb-2">¿Qué tan frecuente es el desperdicio de comida en tu casa? (Opcional)</label>
+                                        <select id="calc-q13" class="w-full bg-white border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark transition-colors">
+                                            <option value="" disabled selected>Selecciona una opción</option>
+                                            <option value="1">Casi nunca</option>
+                                            <option value="2">A veces</option>
+                                            <option value="3">Frecuentemente</option>
+                                            <option value="4">Mucho</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full btn-primary mt-4 py-4 text-lg">Calcular mi Huella</button>
+                        </form>
+
+                        <!-- Resultado Calculadora (Oculto inicialmente) -->
+                        <div id="calc-result" class="hidden mt-6 p-6 rounded-xl text-left bg-gray-50 border-2 transition-all">
+                            <h3 class="text-xl font-bold mb-4 border-b pb-2" id="calc-level-title">Título</h3>
+                            <p class="text-gray-700 mb-4" id="calc-main-text">Texto principal...</p>
+                            
+                            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-4">
+                                <p class="text-sm font-medium text-blue-800" id="calc-motivation">Mensaje motivacional...</p>
+                            </div>
+                            
+                            <h4 class="font-bold text-p1-dark mb-2">Recomendaciones:</h4>
+                            <ul class="list-disc pl-5 space-y-2 mb-6 text-gray-700 text-sm" id="calc-recommendations">
+                            </ul>
+                            
+                            <div class="border-t pt-4 text-xs text-text-muted text-center space-y-2">
+                                <p>Recuerda: estos resultados son una estimación educativa. Pequeños cambios suman mucho cuando toda la comunidad los hace.</p>
+                                <p class="font-semibold italic">"No se trata de ser perfecto, se trata de mejorar juntos por un Álamos más verde y saludable."</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Formulario de Compromisos -->
+                    <section class="bg-p1-dark text-white p-8 rounded-3xl shadow-lg relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-p1-accent opacity-20 rounded-bl-full"></div>
+                        <div class="flex justify-between items-center mb-6 relative z-10">
+                            <h2 class="text-2xl font-bold">Firma tu Compromiso</h2>
+                            <div class="bg-white/20 px-3 py-1 rounded-full text-sm font-bold">
+                                <span id="pledge-counter">...</span> Firmas
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-6 text-sm relative z-10">Únete a tus vecinos. Selecciona una acción que te comprometes a implementar desde hoy en tu hogar.</p>
+                        
+                        <form id="pledge-form" class="space-y-4 relative z-10">
+                            <div>
+                                <input type="text" id="pledge-name" placeholder="Tu Nombre o Apodo" class="w-full bg-white/10 border border-white/20 text-white placeholder-gray-400 rounded-lg p-3 focus:outline-none focus:border-p1-accent transition-colors" required>
+                            </div>
+                            <div class="flex gap-4">
+                                <input type="text" id="pledge-cedula" placeholder="Cédula (Opcional)" class="w-full bg-white/10 border border-white/20 text-white placeholder-gray-400 rounded-lg p-3 focus:outline-none focus:border-p1-accent transition-colors">
+                            </div>
+                            <div>
+                                <select id="pledge-action" class="w-full bg-white/10 border border-white/20 text-white rounded-lg p-3 focus:outline-none focus:border-p1-accent transition-colors [&>option]:text-p1-dark" required>
+                                    <option value="" disabled selected class="text-gray-400">Selecciona tu compromiso...</option>
+                                    <option value="separar">Comenzaré a separar el reciclaje (Bolsa blanca)</option>
+                                    <option value="agua">Reutilizaré el agua de la lavadora</option>
+                                    <option value="vampiros">Desconectaré los electrodomésticos en la noche</option>
+                                    <option value="bolsas">Llevaré mi propia bolsa al mercado</option>
+                                    <option value="aceite">No arrojaré aceite usado al lavaplatos</option>
+                                    <option value="escombros">Dispondré los escombros en puntos autorizados</option>
+                                    <option value="iluminacion">Cambiaré mis bombillas por tecnología LED</option>
+                                    <option value="duchas">Tomaré duchas de máximo 5 a 8 minutos</option>
+                                    <option value="plasticos">Evitaré pitillos y cubiertos de un solo uso</option>
+                                    <option value="movilidad">Caminaré o usaré bicicleta para trayectos cortos</option>
+                                    <option value="participacion">Participaré en las jornadas de limpieza de la JAC</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-p1-accent text-p1-dark font-bold py-3 rounded-lg hover:bg-white transition-colors">Firmar y Sumar</button>
+                        </form>
+
+                        <!-- Mensaje Éxito (Oculto inicialmente) -->
+                        <div id="pledge-success" class="hidden mt-4 p-4 bg-green-500/20 border border-green-500 rounded-lg text-center">
+                            <p class="font-bold">¡Gracias por tu compromiso!</p>
+                            <p class="text-sm mt-1">Tu acción hace la diferencia en Álamos.</p>
+                        </div>
+                    </section>
+
+                    <!-- Modal de Consentimiento -->
+                    <div id="consent-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+                        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-8 relative">
+                            <button id="close-consent" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </button>
+                            <h2 class="text-2xl font-bold mb-4 text-p1-dark">Consentimiento Informado</h2>
+                            
+                            <div class="space-y-4 text-gray-700 text-sm mb-6">
+                                <p><strong>Proyecto Ambiental EcoÁlamos - Comunidad de Álamos, Engativá</strong></p>
+                                <p>Yo: <strong id="consent-user-name">[Nombre]</strong></p>
+                                <p>Certifico que he sido informado(a) con la claridad y veracidad debida respecto al proceso de la realización de la acción solidaria, sus objetivos y procedimientos. Que actúo consciente, libre y voluntariamente como participante de la presente investigación y avalo la participación de la comunidad que lidero.</p>
+                                <p>Soy conocedor(a) de la autonomía suficiente que poseo para abstenerme total o parcialmente de participar en lo que en el desarrollo de la acción no considere pertinente y de prescindir de mi colaboración cuando a bien lo considere y sin necesidad de justificación alguna.</p>
+                                <p>Que se respetará la buena fe, de la información por mí suministrada, y permitiré la divulgación de la acción solidaria, por diferentes medios al Sistema de Servicio Social Unadista, únicamente en términos académicos de proyección social comunitaria.</p>
+                                
+                                <div class="mt-6 border-t pt-4">
+                                    <p class="font-bold mb-2">FIRMA DEL PARTICIPANTE DE LA ACCIÓN SOLIDARIA</p>
+                                    <p>CC. <span id="consent-user-cc" class="text-gray-500 italic">(No proporcionada)</span></p>
+                                </div>
+                                
+                                <div class="mt-6 border-t pt-4">
+                                    <p class="font-bold mb-2">FIRMA PRESTADOR SERVICIO SOCIAL.</p>
+                                    <p>Estudiante Unadista: Juan Sebastian Castillo Ruiz</p>
+                                    <p>CC: 1193550034</p>
+                                    <p>Teléfono: 3136916831</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-end gap-4">
+                                <button id="cancel-consent" class="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium">Cancelar</button>
+                                <button id="accept-consent" class="px-6 py-2 bg-p1-accent text-p1-dark rounded-lg hover:bg-p1-light transition-colors font-bold">Acepto y Firmo</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Columna Derecha: Quiz -->
+                <div>
+                    <section class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 h-full">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 bg-p1-accent text-p1-dark rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h2 class="text-2xl font-bold">Quiz de Sostenibilidad</h2>
+                        </div>
+                        <p class="text-text-muted mb-8 text-sm">¿Qué tanto sabes sobre prácticas sostenibles en nuestro barrio? Pon a prueba tus conocimientos.</p>
+                        
+                        <div id="quiz-container">
+                            <!-- Pregunta 1 -->
+                            <div class="quiz-step active mb-6" data-step="1">
+                                <h3 class="font-bold text-lg mb-4">1. ¿Qué debes hacer con los escombros o restos de obra en tu casa?</h3>
+                                <div class="space-y-3">
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q1" value="wrong" class="hidden">
+                                        <span>A) Botarlos en la calle o al canal</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q1" value="correct" class="hidden">
+                                        <span>B) Llevarlos a un punto de recolección autorizado o contratar servicio autorizado</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q1" value="wrong" class="hidden">
+                                        <span>C) Mezclarlos con la basura normal</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-explanation hidden mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-900">
+                                    <p class="font-bold mb-1">Explicación:</p>
+                                    <p>Los escombros no van en las bolsas de basura. En Engativá y Bogotá hay puntos autorizados de recepción de escombros gestionados por la UAESP. Botarlos en la calle o en el Canal Los Ángeles genera tapones, inundaciones y contaminación. Siempre es mejor contratar un servicio autorizado o llevarlos a los sitios indicados por la Alcaldía Local.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pregunta 2 -->
+                            <div class="quiz-step hidden mb-6" data-step="2">
+                                <h3 class="font-bold text-lg mb-4">2. ¿Cuál es la mejor opción para iluminar tu casa de forma sostenible?</h3>
+                                <div class="space-y-3">
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q2" value="wrong" class="hidden">
+                                        <span>A) Dejar las luces halógenas o incandescentes</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q2" value="correct" class="hidden">
+                                        <span>B) Usar bombillas LED y apagarlas cuando no se necesiten</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q2" value="wrong" class="hidden">
+                                        <span>C) Dejar todas las luces encendidas para “dar buena impresión”</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-explanation hidden mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-900">
+                                    <p class="font-bold mb-1">Explicación:</p>
+                                    <p>Las bombillas LED consumen hasta un 80% menos de energía que las tradicionales y duran mucho más. Combinado con el hábito de apagar las luces al salir de una habitación, puedes reducir significativamente el valor del recibo de energía y bajar tu huella de carbono.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pregunta 3 -->
+                            <div class="quiz-step hidden mb-6" data-step="3">
+                                <h3 class="font-bold text-lg mb-4">3. ¿Cuál es la recomendación para ahorrar agua en la ducha?</h3>
+                                <div class="space-y-3">
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q3" value="wrong" class="hidden">
+                                        <span>A) Duchas de más de 15 minutos todos los días</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q3" value="correct" class="hidden">
+                                        <span>B) Duchas cortas de máximo 5-8 minutos</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q3" value="wrong" class="hidden">
+                                        <span>C) Ducharse con agua caliente todo el tiempo</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-explanation hidden mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-900">
+                                    <p class="font-bold mb-1">Explicación:</p>
+                                    <p>Una ducha de 10 minutos puede consumir más de 100 litros de agua. Reducir el tiempo a 5-8 minutos y cerrar la llave mientras te enjabonas puede ahorrar miles de litros al mes por hogar. En Bogotá, donde hay temporadas de racionamiento y estrés hídrico, este es uno de los ahorros más importantes desde casa.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pregunta 4 -->
+                            <div class="quiz-step hidden mb-6" data-step="4">
+                                <h3 class="font-bold text-lg mb-4">4. ¿Qué puedes hacer para reducir el uso de plásticos de un solo uso en tu hogar?</h3>
+                                <div class="space-y-3">
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q4" value="wrong" class="hidden">
+                                        <span>A) Comprar más productos empaquetados individualmente</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q4" value="correct" class="hidden">
+                                        <span>B) Usar botella reutilizable, pitillos de metal y evitar sorbetes y cubiertos desechables</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q4" value="wrong" class="hidden">
+                                        <span>C) No importa, total se recicla todo</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-explanation hidden mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-900">
+                                    <p class="font-bold mb-1">Explicación:</p>
+                                    <p>Los plásticos de un solo uso son una de las principales fuentes de contaminación en Bogotá. Usar elementos reutilizables (botella, bolsa de mercado, pitillos metálicos) reduce drásticamente la cantidad de basura que termina en el Canal Los Ángeles y en los humedales cercanos.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pregunta 5 -->
+                            <div class="quiz-step hidden mb-6" data-step="5">
+                                <h3 class="font-bold text-lg mb-4">5. ¿Por qué es recomendable usar la ciclovía o caminar en el barrio Álamos?</h3>
+                                <div class="space-y-3">
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q5" value="wrong" class="hidden">
+                                        <span>A) Solo para hacer ejercicio</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q5" value="correct" class="hidden">
+                                        <span>B) Porque reduce emisiones y mejora la calidad del aire</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q5" value="wrong" class="hidden">
+                                        <span>C) Porque es más caro que usar moto</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-explanation hidden mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-900">
+                                    <p class="font-bold mb-1">Explicación:</p>
+                                    <p>El transporte representa una parte importante de las emisiones locales en Engativá. Usar la ciclovía los domingos o caminar distancias cortas reduce el uso de combustibles fósiles y ayuda a bajar los niveles de PM2.5 que registra la estación Las Ferias.</p>
+                                </div>
+                            </div>
+
+                            <!-- Pregunta 6 -->
+                            <div class="quiz-step hidden mb-6" data-step="6">
+                                <h3 class="font-bold text-lg mb-4">6. ¿Cómo puedes contribuir más allá de tu hogar para mejorar el medio ambiente del barrio?</h3>
+                                <div class="space-y-3">
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q6" value="wrong" class="hidden">
+                                        <span>A) No hacer nada, eso le corresponde solo a la Alcaldía</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q6" value="correct" class="hidden">
+                                        <span>B) Participar en jornadas de limpieza, arborización o campañas de la JAC</span>
+                                    </label>
+                                    <label class="quiz-option block p-4 border border-gray-200 rounded-xl cursor-pointer hover:bg-p1-light transition-colors">
+                                        <input type="radio" name="q6" value="wrong" class="hidden">
+                                        <span>C) Quejarte en redes sociales</span>
+                                    </label>
+                                </div>
+                                <div class="quiz-explanation hidden mt-4 p-4 rounded-xl bg-blue-50 border border-blue-200 text-sm text-blue-900">
+                                    <p class="font-bold mb-1">Explicación:</p>
+                                    <p>El cambio real ocurre cuando la comunidad se organiza. Participar en las actividades de la Junta de Acción Comunal de Álamos (limpieza de canales, arborización, campañas de reciclaje) multiplica el impacto de las acciones individuales y fortalece el tejido social del barrio.</p>
+                                </div>
+                            </div>
+
+                            <!-- Controles -->
+                            <div class="flex justify-between items-center mt-8">
+                                <span class="text-sm text-gray-500 font-medium" id="quiz-progress">Pregunta 1 de 6</span>
+                                <button id="quiz-next-btn" class="btn-primary" disabled>Revisar</button>
+                            </div>
+                        </div>
+
+                        <!-- Resultado Quiz (Oculto inicialmente) -->
+                        <div id="quiz-result" class="hidden text-center py-8">
+                            <div class="w-20 h-20 bg-p1-accent text-p1-dark rounded-full flex items-center justify-center mx-auto mb-6">
+                                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">¡Quiz Completado!</h3>
+                            <p class="text-lg mb-4">Acertaste <span id="quiz-score" class="font-bold text-p1-dark text-xl"></span> de 6 preguntas.</p>
+                            <p class="text-text-muted mb-6" id="quiz-feedback"></p>
+                            <button id="quiz-retry-btn" class="btn-secondary">Volver a intentar</button>
+                        </div>
+                    </section>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Reusable Footer Injected Here -->
+    <footer id="main-footer"></footer>
+
+    <!-- Scripts -->
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/herramientas.js"></script>
+</body>
+</html>

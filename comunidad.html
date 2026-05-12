@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunidad - EcoÁlamos</title>
+    <meta name="description" content="Testimonios, participación y galería de los vecinos del barrio Álamos.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="pt-20 bg-p1-light text-p1-dark font-sans antialiased">
+
+    <!-- Reusable Header Injected Here -->
+    <header id="main-header"></header>
+
+    <main class="min-h-screen pb-20">
+
+        <!-- Hero Interno -->
+        <section class="bg-p1-dark text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8 text-center relative overflow-hidden">
+            <div
+                class="absolute top-0 right-0 w-64 h-64 bg-p1-accent opacity-20 rounded-full translate-x-1/2 -translate-y-1/2">
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 relative z-10">La Fuerza de Nuestra Comunidad</h1>
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto relative z-10">
+                El cambio comienza en casa, pero se multiplica cuando nos unimos. Descubre lo que estamos logrando en
+                Álamos.
+            </p>
+        </section>
+
+        <!-- Galería y Participación -->
+        <section class="py-12 container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                <!-- Galería -->
+                <div>
+                    <h2 class="text-3xl font-bold text-p1-dark mb-6">Galería Barrial</h2>
+                    <p class="text-text-muted mb-8">Vecinos participando en actividades de embellecimiento y reciclaje
+                        en Álamos.</p>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Placeholders para las imágenes de la galería comunitaria -->
+                        <div class="bg-gray-200 h-40 rounded-xl overflow-hidden relative group">
+                            <div
+                                class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="text-white font-medium">Jornada de Reciclaje</span>
+                            </div>
+                        </div>
+                        <div class="bg-gray-200 h-40 rounded-xl overflow-hidden relative group">
+                            <div
+                                class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="text-white font-medium">Parque Limpio</span>
+                            </div>
+                        </div>
+                        <div class="bg-gray-200 h-40 rounded-xl overflow-hidden relative group">
+                            <div
+                                class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                <span class="text-white font-medium">Huerta Comunitaria</span>
+                            </div>
+                        </div>
+                        <div class="bg-p1-accent h-40 rounded-xl flex items-center justify-center text-center p-4">
+                            <p class="font-bold text-p1-dark">¡Envíanos tu foto para salir aquí!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario de Sugerencias -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                    <h2 class="text-2xl font-bold text-p1-dark mb-2">Buzón de Ideas</h2>
+                    <p class="text-sm text-text-muted mb-6">¿Tienes alguna idea o sugerencia para mejorar las
+                        iniciativas ambientales en nuestro barrio?</p>
+
+                    <form id="buzon-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-1 text-gray-700">Nombre (Opcional)</label>
+                            <input type="text" id="buzon-nombre"
+                                class="w-full bg-p1-light border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark"
+                                placeholder="Tu nombre">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1 text-gray-700">Correo (Opcional)</label>
+                            <input type="email" id="buzon-correo"
+                                class="w-full bg-p1-light border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark"
+                                placeholder="correo@ejemplo.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-1 text-gray-700">Tu Mensaje</label>
+                            <textarea id="buzon-mensaje"
+                                class="w-full bg-p1-light border border-gray-300 rounded-lg p-3 focus:outline-none focus:border-p1-dark h-32 resize-none"
+                                required placeholder="Escribe tu idea, sugerencia o denuncia ambiental..."></textarea>
+                        </div>
+                        <button type="submit" id="buzon-submit" class="w-full btn-primary font-bold">Enviar
+                            Mensaje</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Reusable Footer Injected Here -->
+    <footer id="main-footer"></footer>
+
+    <!-- Scripts -->
+    <!-- Supabase JS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

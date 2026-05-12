@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qué Hacer - EcoÁlamos</title>
+    <meta name="description" content="Recomendaciones y prácticas desde casa para los vecinos de Álamos.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="pt-20 bg-p2-dark text-white font-sans antialiased"> 
+
+    <!-- Reusable Header Injected Here -->
+    <header id="main-header"></header>
+
+    <main class="min-h-screen">
+        <!-- Hero Interno -->
+        <section class="pt-16 pb-12 px-4 sm:px-6 lg:px-8 text-center border-b border-white/10">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-p2-light mb-4 drop-shadow">Prácticas desde Casa</h1>
+            <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+                Implementa estas sencillas acciones en tu día a día. Filtra por categoría y haz clic en cada tarjeta para conocer el impacto detallado en nuestro barrio Álamos.
+            </p>
+        </section>
+
+        <!-- Filtros y Grid -->
+        <section class="py-12 px-4 sm:px-6 lg:px-8 container mx-auto">
+            <!-- Filtros -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="residuos">Gestión de Residuos</button>
+                <button class="filter-btn" data-filter="energia">Agua y Energía</button>
+                <button class="filter-btn" data-filter="consumo">Consumo Responsable</button>
+                <button class="filter-btn" data-filter="comunidad">Comunidad</button>
+            </div>
+
+            <!-- Grid de Tarjetas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: Residuos -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="residuos">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300">
+                        <svg class="w-16 h-16 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Residuos</span>
+                        <h3 class="text-xl font-bold mb-3">Separación en la Fuente</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Usa la bolsa blanca, negra y verde. Conoce cómo disponer correctamente tus residuos en Álamos.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-separacion">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Residuos (Aceite) -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="residuos">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300">
+                        <svg class="w-16 h-16 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Residuos</span>
+                        <h3 class="text-xl font-bold mb-3">Manejo de Aceite Usado</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">No lo arrojes al lavaplatos. Almacénalo en botellas y llévalo a puntos limpios.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-aceite">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Energía -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="energia">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300">
+                        <svg class="w-16 h-16 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Agua y Energía</span>
+                        <h3 class="text-xl font-bold mb-3">Desconexión de Vampiros</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Desconecta electrodomésticos en la noche para reducir la factura de luz.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-vampiros">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Agua -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="energia">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300">
+                        <svg class="w-16 h-16 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Agua y Energía</span>
+                        <h3 class="text-xl font-bold mb-3">Reutilización de Agua</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Reutiliza el agua del último ciclo de la lavadora para lavar patios o inodoros.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-agua">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5: Consumo -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="consumo">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300">
+                        <svg class="w-16 h-16 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Consumo Responsable</span>
+                        <h3 class="text-xl font-bold mb-3">Bolsas Reutilizables</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Lleva siempre bolsas de tela al supermercado (ej. D1 o Ara del barrio).</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-bolsas">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 6: Consumo (Compostaje) -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="consumo">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300">
+                        <svg class="w-16 h-16 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Consumo Responsable</span>
+                        <h3 class="text-xl font-bold mb-3">Compostaje Casero</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Crea un pequeño compost con los residuos orgánicos para las plantas de tu balcón.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-compostaje">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 7: Escombros -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="residuos">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300 text-6xl">
+                        🧱
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Residuos</span>
+                        <h3 class="text-xl font-bold mb-3">Gestión de Escombros</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">No los arrojes en la calle ni al canal. Aprende a disponerlos correctamente.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-escombros">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 8: Iluminación -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="energia">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300 text-6xl">
+                        💡
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Agua y Energía</span>
+                        <h3 class="text-xl font-bold mb-3">Iluminación Eficiente</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Cambia a bombillas LED y apaga las luces que no uses.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-iluminacion">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 9: Duchas -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="energia">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300 text-6xl">
+                        🚿
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Agua y Energía</span>
+                        <h3 class="text-xl font-bold mb-3">Duchas Eficientes</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Reduce el tiempo de la ducha y ahorra agua y energía.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-duchas">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 10: Plásticos -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="consumo">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300 text-6xl">
+                        🛍️
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Consumo Responsable</span>
+                        <h3 class="text-xl font-bold mb-3">Sin Plásticos de Un Solo Uso</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Evita sorbetes, pitillos, cubiertos y botellas desechables.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-plasticos">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 11: Movilidad -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="consumo">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300 text-6xl">
+                        🚲
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Consumo Responsable</span>
+                        <h3 class="text-xl font-bold mb-3">Movilidad Sostenible</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Camina, usa la bicicleta o el SITP para trayectos cortos.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-movilidad">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 12: Participación -->
+                <div class="practice-card hover-card bg-p2-light text-p2-dark rounded-2xl overflow-hidden shadow-lg transition-all duration-300" data-category="comunidad">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden flex items-center justify-center border-b border-gray-300 text-6xl">
+                        🌳
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold text-p1-dark uppercase tracking-wider mb-2 block">Comunidad</span>
+                        <h3 class="text-xl font-bold mb-3">Participación Comunitaria</h3>
+                        <p class="text-text-muted mb-4 text-sm line-clamp-3">Únete a las actividades de la JAC y mejora el barrio juntos.</p>
+                        <button class="modal-trigger text-p1-accent font-semibold hover:text-p1-dark transition-colors flex items-center gap-2" data-target="modal-participacion">
+                            Leer más detallado <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales -->
+
+    <!-- Modal 1: Separación -->
+    <div id="modal-separacion" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Separación en la Fuente</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>En el barrio Álamos, la correcta disposición de residuos facilita el trabajo de los recicladores de oficio.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Bolsa Blanca:</strong> Plástico, cartón, vidrio, papel, metales. (Aprovechables). ¡Entrégala limpia y seca!</li>
+                    <li><strong>Bolsa Negra:</strong> Papel higiénico, servilletas sucias, cartones contaminados con comida. (No aprovechables).</li>
+                    <li><strong>Bolsa Verde:</strong> Restos de comida cruda, cáscaras de frutas. (Orgánicos).</li>
+                </ul>
+                <div class="bg-p1-light p-4 rounded-lg mt-4 border-l-4 border-p1-accent">
+                    <p class="text-sm font-semibold">📍 Punto UAESP cercano:</p>
+                    <p class="text-sm text-gray-600">Puedes llevar materiales especiales al punto de acopio ubicado cerca al humedal Jaboque.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Aceite -->
+    <div id="modal-aceite" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Manejo de Aceite Usado</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>Un litro de aceite usado puede contaminar hasta 1.000 litros de agua, afectando los canales de agua locales como el Canal Los Ángeles.</p>
+                <ol class="list-decimal pl-5 space-y-2">
+                    <li>Deja enfriar el aceite de cocina después de usarlo.</li>
+                    <li>Fíltralo con un colador para quitar restos de comida.</li>
+                    <li>Viértelo en una botella plástica limpia usando un embudo.</li>
+                    <li>Ciérrala bien y llévala a un contenedor autorizado.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Vampiros -->
+    <div id="modal-vampiros" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Desconexión de Vampiros Energéticos</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>Los "vampiros energéticos" son los aparatos que siguen consumiendo energía incluso cuando están apagados pero conectados.</p>
+                <p>Identifica estos dispositivos en tu hogar:</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Cargadores de celular que no están cargando nada.</li>
+                    <li>Televisores, consolas y equipos de sonido (el foco rojo encendido consume energía).</li>
+                    <li>Microondas (el reloj digital consume).</li>
+                </ul>
+                <p class="mt-4 font-semibold text-p1-accent text-center bg-p1-dark p-3 rounded text-white">¡Desconectar puede ahorrar hasta un 10% en tu factura de la luz!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Agua -->
+    <div id="modal-agua" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Reutilización de Agua</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>En hogares de estrato 2 y 3, el consumo de agua es significativo, pero hay formas sencillas de optimizarlo.</p>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>Lavadora:</strong> Recolecta el agua del último ciclo de enjuague en un balde grande. Úsala para trapear los pisos, lavar el patio, o vaciar el sanitario.</li>
+                    <li><strong>Ducha:</strong> Pon un recipiente mientras el agua se calienta y úsala luego para las plantas de interior.</li>
+                    <li><strong>Lluvia:</strong> Si tienes balcón o patio interno, aprovecha para recolectar agua de lluvia de los canales de Engativá.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Bolsas -->
+    <div id="modal-bolsas" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Uso de Bolsas Reutilizables</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>Evita el uso excesivo de plásticos de un solo uso en tus compras diarias en los comercios de Álamos.</p>
+                <p>Mantén una bolsa de tela de tamaño compacto en la puerta de tu casa o en tu maleta para cuando vayas al D1, Ara, o tiendas de barrio.</p>
+                <p class="text-sm text-gray-500 italic mt-4">Tip: Si olvidas tu bolsa, intenta reutilizar las bolsas que te den varias veces o recíclalas en la bolsa blanca.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Compostaje -->
+    <div id="modal-compostaje" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Compostaje Casero</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>Aprovecha los residuos orgánicos de tu cocina (cáscaras, restos de frutas y verduras, posos de café) para nutrir las plantas de tu hogar sin necesidad de comprar abono comercial.</p>
+                <ol class="list-decimal pl-5 space-y-2">
+                    <li>Consigue un recipiente o maceta con tapa y agujeros en el fondo.</li>
+                    <li>Añade una base de tierra o material seco (cartón sin tinta, hojas secas).</li>
+                    <li>Agrega tus residuos orgánicos y cúbrelos con más material seco (así evitas mosquitos y malos olores).</li>
+                    <li>Mezcla una vez a la semana. En unos 2-3 meses tendrás un abono excelente.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Escombros -->
+    <div id="modal-escombros" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Gestión de Escombros</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>En el barrio Álamos es común generar escombros por remodelaciones o construcciones. Estos residuos no van en la bolsa negra ni se deben arrojar en la calle, canales o espacios públicos.</p>
+                <h4 class="font-bold">¿Cómo manejarlos correctamente?</h4>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Contrata un servicio de recolección autorizado.</li>
+                    <li>Llévalos personalmente a los puntos de recepción de escombros de la UAESP.</li>
+                    <li>Nunca los mezcles con la basura domiciliaria ni los tires al Canal Los Ángeles.</li>
+                </ul>
+                <h4 class="font-bold">¿Por qué es importante?</h4>
+                <p>Los escombros obstruyen el flujo del agua, generan inundaciones en época de lluvias y contaminan los humedales cercanos (Jaboque). Disponerlos correctamente ayuda a prevenir emergencias y mantiene limpio nuestro barrio.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: Iluminación -->
+    <div id="modal-iluminacion" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Iluminación Eficiente</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>Las bombillas tradicionales (incandescentes y halógenas) desperdician mucha energía.</p>
+                <h4 class="font-bold">Recomendaciones prácticas:</h4>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Reemplaza tus bombillas por LED, que consumen hasta 80% menos energía.</li>
+                    <li>Apaga las luces al salir de una habitación.</li>
+                    <li>Limpia las lámparas y bombillas para que alumbren mejor.</li>
+                </ul>
+                <div class="bg-blue-50 p-4 rounded-lg">
+                    <p class="font-bold text-blue-800">Beneficio:</p>
+                    <p class="text-sm text-blue-700">Puedes reducir entre el 10% y 15% del consumo mensual de energía, lo que se traduce en ahorro en la factura de luz y menor emisión de CO₂.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 9: Duchas -->
+    <div id="modal-duchas" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Duchas Eficientes</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>Una ducha de 10 minutos puede consumir más de 100 litros de agua.</p>
+                <h4 class="font-bold">Consejos para ahorrar:</h4>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Limita tus duchas a 5-8 minutos máximo.</li>
+                    <li>Cierra la llave mientras te enjabonas.</li>
+                    <li>Prefiere agua tibia en lugar de muy caliente.</li>
+                </ul>
+                <div class="bg-cyan-50 p-4 rounded-lg">
+                    <p class="font-bold text-cyan-800">Impacto:</p>
+                    <p class="text-sm text-cyan-700">Una familia de 4 personas puede ahorrar hasta 30.000 litros de agua al mes solo con este hábito. Además, reduces el consumo de gas o electricidad usado para calentar el agua.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 10: Plásticos -->
+    <div id="modal-plasticos" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Reduce los Plásticos de Un Solo Uso</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>Estos plásticos tardan cientos de años en degradarse y son una de las principales causas de contaminación en Bogotá.</p>
+                <h4 class="font-bold">Acciones recomendadas:</h4>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Usa botella reutilizable para el agua.</li>
+                    <li>Lleva pitillos y cubiertos de metal o bambú.</li>
+                    <li>Rechaza sorbetes y cubiertos plásticos en restaurantes.</li>
+                    <li>Usa tu propia bolsa al hacer mercado.</li>
+                </ul>
+                <div class="bg-purple-50 p-4 rounded-lg">
+                    <p class="font-bold text-purple-800">Dato local:</p>
+                    <p class="text-sm text-purple-700">Muchos de estos plásticos terminan en el Canal Los Ángeles y afectan el humedal Jaboque. Tu decisión diaria ayuda a reducir esta contaminación.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 11: Movilidad -->
+    <div id="modal-movilidad" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Movilidad Sostenible en Álamos</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>El transporte es una de las mayores fuentes de contaminación atmosférica en Engativá (PM2.5).</p>
+                <h4 class="font-bold">Opciones más amigables:</h4>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Camina o usa la bicicleta para distancias cortas.</li>
+                    <li>Usa el SITP o TransMilenio en lugar del carro o moto.</li>
+                    <li>Aprovecha la ciclovía los domingos.</li>
+                </ul>
+                <div class="bg-green-50 p-4 rounded-lg">
+                    <p class="font-bold text-green-800">Beneficio:</p>
+                    <p class="text-sm text-green-700">Reducir el uso del carro particular mejora la calidad del aire del barrio y ayuda a bajar tu huella de carbono.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 12: Participación -->
+    <div id="modal-participacion" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white text-p2-dark rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 border-b border-gray-200 flex justify-between items-center sticky top-0 bg-white">
+                <h3 class="text-2xl font-bold">Participación Comunitaria</h3>
+                <button class="close-modal text-gray-500 hover:text-p1-accent transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p>El cambio ambiental es más poderoso cuando lo hacemos en comunidad.</p>
+                <h4 class="font-bold">Cómo puedes participar:</h4>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li>Asiste a las jornadas de limpieza organizadas por la JAC.</li>
+                    <li>Participa en campañas de arborización y reciclaje.</li>
+                    <li>Comparte los tips de EcoÁlamos con tus vecinos.</li>
+                    <li>Propón ideas en las reuniones de la Junta de Acción Comunal.</li>
+                </ul>
+                <div class="bg-orange-50 p-4 rounded-lg">
+                    <p class="font-bold text-orange-800">En Álamos:</p>
+                    <p class="text-sm text-orange-700">Tu participación activa ayuda a mantener limpios los canales, proteger el humedal Jaboque y mejorar la calidad de vida de todos los habitantes del barrio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reusable Footer Injected Here -->
+    <footer id="main-footer"></footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/components.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
